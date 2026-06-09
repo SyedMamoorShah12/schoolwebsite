@@ -26,3 +26,6 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
+
+# Uploads
+server/uploads/

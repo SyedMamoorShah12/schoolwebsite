@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Sidebar from '../../components/admin/Sidebar';
+import ImageUploadField from '../../components/admin/ImageUploadField';
 import API from '../../api/api';
 import toast from 'react-hot-toast';
 import { Edit2, Trash2, Plus } from 'lucide-react';
@@ -168,8 +169,11 @@ const ManageTeachers = () => {
                   <input name="contact" required value={formData.contact} onChange={handleInputChange} className="w-full border rounded-lg px-4 py-2" />
                  </div>
                  <div className="md:col-span-2">
-                  <label className="block text-sm font-semibold mb-1">Image URL (Optional)</label>
-                  <input name="image" value={formData.image} onChange={handleInputChange} className="w-full border rounded-lg px-4 py-2" />
+                   <ImageUploadField
+                     label="Teacher Photo (Optional)"
+                     value={formData.image}
+                     onChange={(url) => setFormData({ ...formData, image: url })}
+                   />
                  </div>
                  <div className="md:col-span-2 flex justify-end gap-4 mt-4">
                     <button type="button" onClick={() => setIsModalOpen(false)} className="px-6 py-2 border rounded-lg">Cancel</button>

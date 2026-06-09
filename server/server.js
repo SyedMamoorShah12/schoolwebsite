@@ -17,6 +17,9 @@ import newsRoutes from './routes/newsRoutes.js';
 import galleryRoutes from './routes/galleryRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
+import noticeRoutes from './routes/noticeRoutes.js';
+import principalRoutes from './routes/principalRoutes.js';
+import feeRoutes from './routes/feeRoutes.js';
 
 dotenv.config();
 connectDB();
@@ -56,9 +59,15 @@ app.use('/api/news', newsRoutes);
 app.use('/api/gallery', galleryRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/notices', noticeRoutes);
+app.use('/api/principal', principalRoutes);
+app.use('/api/fees', feeRoutes);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Serve uploads folder statically
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Handle unhandled routes (404)
 app.use((req, res, next) => {

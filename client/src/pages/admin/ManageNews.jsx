@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Sidebar from '../../components/admin/Sidebar';
+import ImageUploadField from '../../components/admin/ImageUploadField';
 import API from '../../api/api';
 import toast from 'react-hot-toast';
 import { Edit2, Trash2, Plus } from 'lucide-react';
@@ -152,8 +153,11 @@ const ManageNews = () => {
                    </div>
                  </div>
                  <div>
-                  <label className="block text-sm font-semibold mb-1">Image URL</label>
-                  <input name="image" value={formData.image} onChange={handleInputChange} className="w-full border rounded-lg px-4 py-2" placeholder="https://..." />
+                   <ImageUploadField
+                     label="Image (Optional)"
+                     value={formData.image}
+                     onChange={(url) => setFormData({ ...formData, image: url })}
+                   />
                  </div>
                  <div>
                   <label className="block text-sm font-semibold mb-1">Description</label>

@@ -4,19 +4,16 @@ import API from '../api/api';
 import { GraduationCap, Users, BookOpen, Award } from 'lucide-react';
 
 const Home = () => {
-  const [news, setNews] = useState([]);
   const [teachers, setTeachers] = useState([]);
   const [stats, setStats] = useState({ students: 0, teachers: 0 });
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [newsRes, teachersRes, studentsRes] = await Promise.all([
-          API.get('/news'),
+        const [teachersRes, studentsRes] = await Promise.all([
           API.get('/teachers'),
           API.get('/students'),
         ]);
-        setNews(newsRes.data.slice(0, 3));
         setTeachers(teachersRes.data.slice(0, 4));
         setStats({
           students: studentsRes.data.length || 1200,
@@ -102,49 +99,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Latest News/Events Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-secondary font-semibold uppercase tracking-widest text-sm mb-2">From the School</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Latest <span className="text-primary underline decoration-secondary underline-offset-8">News & Events</span>
-          </h2>
-          <p className="text-gray-500 mb-12 max-w-xl mx-auto">Stay updated with the recent happenings at Elite School.</p>
 
-          {news.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {news.map((item) => (
-                <div key={item._id} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 text-left group hover:shadow-md transition-shadow">
-                  {item.image && (
-                    <div className="h-48 overflow-hidden">
-                      <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    </div>
-                  )}
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-bold text-primary bg-blue-50 px-3 py-1 rounded-full uppercase tracking-wider">{item.category}</span>
-                      <span className="text-xs text-gray-400">{new Date(item.date).toLocaleDateString()}</span>
-                    </div>
-                    <h3 className="text-lg font-bold mt-2 mb-3 text-gray-900 line-clamp-2">{item.title}</h3>
-                    <p className="text-gray-500 text-sm mb-4 line-clamp-3">{item.description}</p>
-                    <Link to="/news" className="text-primary font-semibold hover:text-secondary transition text-sm flex items-center gap-1">
-                      Read More <span className="text-lg">→</span>
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 py-16">
-              <p className="text-gray-400 italic">No news items to display at the moment. Check back soon!</p>
-            </div>
-          )}
-
-          <div className="mt-12">
-            <Link to="/news" className="btn-primary px-10 py-3 rounded-xl">View All News & Events</Link>
-          </div>
-        </div>
-      </section>
 
       {/* Our Faculty Section */}
       {teachers.length > 0 && (

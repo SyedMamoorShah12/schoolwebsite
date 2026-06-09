@@ -17,9 +17,11 @@ const Navbar = () => {
   const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
+    { label: 'Principal', path: '/principal' },
     { label: 'Academics', path: '/academics' },
+    { label: 'Fees', path: '/fees' },
     { label: 'Faculty', path: '/faculty' },
-    { label: 'News', path: '/news' },
+    { label: 'Notices', path: '/notices' },
     { label: 'Gallery', path: '/gallery' },
     { label: 'Admissions', path: '/admissions' },
     { label: 'Contact', path: '/contact' },
@@ -27,7 +29,7 @@ const Navbar = () => {
 
   return (
     <nav className="bg-primary text-white sticky top-0 z-50 shadow-lg">
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div className="w-full px-4 md:px-8 lg:px-12 py-3 flex justify-between items-center">
         {/* Logo */}
         <Link to="/" className="text-2xl font-bold flex items-center gap-2 shrink-0">
           <GraduationCap className="text-secondary" size={28} />
@@ -35,12 +37,12 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex space-x-5 items-center">
+        <div className="hidden lg:flex gap-4 xl:gap-6 items-center flex-1 justify-end ml-4">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
-              className="text-sm font-medium hover:text-secondary transition-colors duration-200"
+              className="text-sm font-medium hover:text-secondary transition-colors duration-200 whitespace-nowrap"
             >
               {link.label}
             </Link>
@@ -50,13 +52,13 @@ const Navbar = () => {
             <div className="flex items-center gap-3 ml-2">
               <Link
                 to="/admin/dashboard"
-                className="flex items-center gap-1.5 bg-secondary text-primary px-4 py-1.5 rounded-lg font-bold text-sm hover:bg-opacity-90 transition"
+                className="flex items-center gap-1.5 bg-secondary text-primary px-4 py-1.5 rounded-lg font-bold text-sm hover:bg-opacity-90 transition whitespace-nowrap"
               >
                 <LayoutDashboard size={15} /> Dashboard
               </Link>
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 text-sm text-gray-300 hover:text-secondary transition"
+                className="flex items-center gap-1.5 text-sm text-gray-300 hover:text-secondary transition whitespace-nowrap"
               >
                 <LogOut size={15} /> Logout
               </button>
@@ -64,7 +66,7 @@ const Navbar = () => {
           ) : (
             <Link
               to="/admin/login"
-              className="ml-2 border border-secondary text-secondary px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-secondary hover:text-primary transition-all"
+              className="ml-2 border border-secondary text-secondary px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-secondary hover:text-primary transition-all whitespace-nowrap"
             >
               Admin Login
             </Link>

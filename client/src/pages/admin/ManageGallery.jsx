@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Sidebar from '../../components/admin/Sidebar';
+import ImageUploadField from '../../components/admin/ImageUploadField';
 import API from '../../api/api';
 import toast from 'react-hot-toast';
 import { Trash2, Plus } from 'lucide-react';
@@ -119,10 +120,14 @@ const ManageGallery = () => {
                        <option>Academic</option>
                     </select>
                   </div>
-                  <div>
-                    <label className="block text-sm font-semibold mb-1">Image URL</label>
-                    <input name="image" required value={formData.image} onChange={handleInputChange} className="w-full border rounded-lg px-4 py-2" placeholder="https://..." />
-                  </div>
+                   <div>
+                     <ImageUploadField
+                       label="Image"
+                       required
+                       value={formData.image}
+                       onChange={(url) => setFormData({ ...formData, image: url })}
+                     />
+                   </div>
                   <div className="flex justify-end gap-3 mt-6">
                      <button type="button" onClick={() => setIsModalOpen(false)} className="px-5 py-2 border rounded-lg">Cancel</button>
                      <button type="submit" className="btn-primary px-8 py-2">Upload</button>
